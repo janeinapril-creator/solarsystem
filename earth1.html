@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EARTH_DATA</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=VT323&display=swap');
+        @import url('https://cdn.jsdelivr.net/gh/neodgm/neodgm-webfont@latest/neodgm/neodgm.css');
+
+        :root {
+            --term-color: #00e1ff; 
+            --term-dim: rgba(0, 225, 255, 0.3);
+            --term-bg: #000511;    
+            --term-glow: 0 0 10px rgba(0, 225, 255, 0.7), 0 0 2px rgba(0, 225, 255, 0.5);
+            --term-warn: #ff3333;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: #000;
+            color: var(--term-color);
+            font-family: 'NeoDunggeunmo', monospace;
+            height: 100vh;
+            height: 100dvh; 
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .en-font { font-family: 'VT323', monospace; letter-spacing: 1px; }
+
+        .crt-container {
+            width: 95vw; height: 95vh; 
+            background-color: var(--term-bg);
+            border: 2px solid var(--term-color);
+            border-radius: 20px;
+            position: relative;
+            padding: 1.5rem; 
+            box-shadow: 0 0 50px rgba(0, 225, 255, 0.2);
+            overflow: hidden; 
+            display: flex; flex-direction: column;
+        }
+
+        .crt-container::before {
+            content: " "; display: block; position: absolute;
+            top: 0; left: 0; bottom: 0; right: 0;
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), 
+                        linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+            background-size: 100% 4px, 6px 100%; z-index: 50; pointer-events: none;
+        }
+        .crt-container::after {
+            content: " "; display: block; position: absolute;
+            top: 0; left: 0; bottom: 0; right: 0;
+            background: rgba(18, 16, 16, 0.1); opacity: 0; z-index: 50; pointer-events: none;
+            animation: flicker 0.15s infinite;
+        }
+        @keyframes flicker { 0% { opacity: 0.02; } 50% { opacity: 0.05; } 100% { opacity: 0.02; } }
+
+        .interface {
+            flex: 1; display: flex; flex-direction: column;
+            position: relative; z-index: 10; overflow: hidden; 
+        }
+
+        header {
+            display: flex; justify-content: space-between;
+            border-bottom: 2px solid var(--term-color);
+            padding-bottom: 10px; margin-bottom: 20px;
+            text-shadow: var(--term-glow);
+            flex-shrink: 0; 
+        }
+        .header-item { font-size: 1.1rem; }
+        .blink { animation: blinker 1s linear infinite; }
+        @keyframes blinker { 50% { opacity: 0; } }
+
+        .main-content {
+            display: grid; grid-template-columns: 1fr 1fr; 
+            gap: 2rem; align-items: center; 
+            flex: 1; overflow: hidden; margin-bottom: 10px;
+        }
+
+        .visual-area { display: flex; justify-content: center; align-items: center; position: relative; height: 100%; }
+        .earth-holo {
+            width: 320px; height: 320px;
+            border: 2px solid var(--term-color);
+            border-radius: 50%;
+            position: relative;
+            overflow: hidden;
+            background-color: rgba(0, 50, 100, 0.3);
+            box-shadow: 0 0 30px rgba(0, 225, 255, 0.5), inset 0 0 40px rgba(0, 0, 0, 0.8);
+        }
+
+        .earth-map {
+            position: absolute; top: 0; left: 0; width: 200%; height: 100%;
+            background-image: 
+                radial-gradient(circle at 50% 30%, var(--term-color) 0%, transparent 20%), 
+                radial-gradient(circle at 20% 40%, var(--term-color) 0%, transparent 15%),
+                radial-gradient(circle at 25% 70%, var(--term-color) 0%, transparent 12%),
+                radial-gradient(circle at 60% 60%, var(--term-color) 0%, transparent 10%), 
+                radial-gradient(circle at 80% 80%, var(--term-color) 0%, transparent 8%);  
+            opacity: 0.6;
+            animation: map-rotate 20s linear infinite; 
+        }
+
+        .earth-grid {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            border-radius: 50%;
+            background: 
+                repeating-linear-gradient(0deg, transparent 0, transparent 39px, rgba(0, 225, 255, 0.3) 40px),
+                repeating-linear-gradient(90deg, transparent 0, transparent 39px, rgba(0, 225, 255, 0.3) 40px);
+            border-radius: 50%;
+            box-shadow: inset 0 0 20px #000;
+        }
+        .scan-beam {
+            position: absolute; top: 0; left: 0; width: 100%; height: 5px;
+            background: var(--term-color);
+            box-shadow: 0 0 15px var(--term-color);
+            opacity: 0.7;
+            animation: scanning 3s ease-in-out infinite;
+        }
+
+        @keyframes map-rotate { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+        @keyframes scanning { 0% { top: 0%; opacity: 0; } 50% { opacity: 1; } 100% { top: 100%; opacity: 0; } }
+
+
+        .data-log {
+            font-size: 1.2rem; line-height: 1.6;
+            text-shadow: var(--term-glow); 
+            overflow-y: auto; height: 100%; padding-right: 15px; padding-bottom: 20px; 
+        }
+        
+        .data-log::-webkit-scrollbar { width: 6px; }
+        .data-log::-webkit-scrollbar-thumb { background: var(--term-color); border-radius: 3px; }
+        .data-log::-webkit-scrollbar-track { background: rgba(0, 225, 255, 0.1); }
+
+        .log-entry {
+            margin-bottom: 1.5rem; border-left: 2px solid transparent;
+            padding-left: 15px; transition: all 0.2s;
+        }
+        .log-entry:hover {
+            border-left: 5px solid var(--term-color);
+            background: rgba(0, 225, 255, 0.1);
+        }
+
+        h1 { font-family: 'VT323', monospace; font-size: 4rem; margin-bottom: 5px; line-height: 1; letter-spacing: 3px;}
+        .target-sub { font-size: 1.1rem; color: var(--term-dim); margin-bottom: 20px; display: block;}
+
+        .label { opacity: 0.7; font-size: 1rem; margin-bottom: 2px; }
+        .value { font-weight: bold; font-size: 1.4rem; }
+        .unit { font-size: 1rem; font-weight: normal; opacity: 0.8; }
+
+        .kor-comment {
+            font-size: 1.1rem; color: #ddd; margin-top: 5px;
+            line-height: 1.6; border: 1px dashed var(--term-dim); padding: 15px;
+        }
+        .kor-comment strong { color: var(--term-color); }
+
+        .btn-back {
+            display: inline-block; margin-top: 20px; padding: 10px 30px;
+            border: 2px solid var(--term-color); background: transparent;
+            color: var(--term-color); text-decoration: none;
+            font-size: 1.2rem; font-weight: bold;
+            cursor: pointer; 
+            box-shadow: 0 0 15px rgba(0, 225, 255, 0.2);
+            transition: all 0.3s;
+        }
+        .btn-back:hover { background: var(--term-color); color: #000; box-shadow: var(--term-glow); }
+
+        footer {
+            flex-shrink: 0; text-align: center; padding-top: 15px;
+            border-top: 1px dashed var(--term-dim);
+            font-size: 0.9rem; color: var(--term-dim); opacity: 0.8;
+        }
+
+        @media (max-width: 900px) {
+            .crt-container { padding: 1rem; width: 100vw; height: 100vh; border-radius: 0; border: none; }
+            .main-content { display: flex; flex-direction: column; }
+            .visual-area { flex: 0 0 auto; height: 320px; margin-bottom: 20px; border-bottom: 1px dashed var(--term-dim); width: 100%; }
+            .earth-holo { width: 250px; height: 250px; }
+            .data-log { flex: 1; width: 100%; overflow-y: auto; padding-bottom: 20px; }
+            h1 { font-size: 3rem; }
+            .header-item { font-size: 0.9rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="crt-container">
+        <div class="interface">
+            <header>
+                <div class="header-item">시스템: 행성_정밀_분석</div>
+                <div class="header-item">상태: <span class="blink">타겟 고정 (LOCKED)</span></div>
+                <div class="header-item">MODE: DETAIL_VIEW</div>
+            </header>
+
+            <main class="main-content">
+                <div class="visual-area">
+                    <div class="earth-holo">
+                        <div class="earth-map"></div>
+                        <div class="earth-grid"></div>
+                        <div class="scan-beam"></div>
+                    </div>
+                </div>
+
+                <div class="data-log">
+                    <div class="log-entry">
+                        <h1>EARTH</h1>
+                        <span class="target-sub">>> 분류: 암석 행성 (고향/HOME)</span>
+                    </div>
+                    
+                    <div class="log-entry">
+                        <div class="label">> 생존 적합도 (HABITABILITY)</div>
+                        <div class="value en-font">CLASS A <span class="unit">(최적/OPTIMAL)</span></div>
+                    </div>
+
+                    <div class="log-entry">
+                        <div class="label">> 대기 성분 (ATMOSPHERE)</div>
+                        <div class="value en-font">N2 78% / O2 21% <span class="unit">(호흡 가능)</span></div>
+                    </div>
+
+                    <div class="log-entry">
+                        <div class="label">> 생명체 신호 감지 (BIO-SCAN)</div>
+                        <div class="value en-font" style="color: #33ff33;">POSITIVE <span class="unit">(다수/ABUNDANT)</span></div>
+                    </div>
+                    
+                    <div class="log-entry">
+                        <div class="label">> 탐사원 기록 (LOG_ENC_03)</div>
+                        <div class="kor-comment">
+                            "나의 고향...<br>
+                            시스템상으로는 <strong>'거주 적합 최상(Class A)'</strong>이라고 나오지만, 
+                            지금 나에게는 가장 도달하기 힘든 곳이다.<br>
+                            레이더 너머로 푸른 빛을 바라볼 뿐...<br>
+                            비 냄새, 흙 냄새가 어땠는지 기억조차 흐릿하다."
+                        </div>
+                    </div>
+
+                    <a href="index.html" class="btn-back"><< 궤도 복귀 (RETURN)</a>
+                </div>
+            </main>
+
+            <footer>
+                &copy; 2025. 박제인. 모든 권리 보유.
+            </footer>
+        </div>
+    </div>
+
+</body>
+</html>
